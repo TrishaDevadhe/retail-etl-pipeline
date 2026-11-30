@@ -1,0 +1,16 @@
+
+.env
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+logs/
+*.log
+.vscode/
+data/
+test_connections.py
+.env.*
+!.env.example
+.venv/
+*.csv
+*.zip
