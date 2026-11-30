@@ -12,7 +12,6 @@ services:
       - "5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
     healthcheck:
       test:
         - CMD-SHELL
@@ -20,5 +19,32 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  etl:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: retail-etl:latest
+    container_name: retail_etl
+    env_file:
+      - .env
+    environment:
+      SQLSERVER_HOST: host.docker.internal
+      SQLSERVER_PORT: "1433"
+      POSTGRES_HOST: retail_postgres
+      POSTGRES_PORT: "5432"
+    networks:
+      - default
+      - airflow-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "-m", "src.run_pipeline"]
+
 volumes:
   postgres_data:
+
+networks:
+  airflow-network:
+    external: true
+    name: airflow_default

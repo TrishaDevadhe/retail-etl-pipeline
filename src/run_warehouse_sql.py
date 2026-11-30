@@ -15,7 +15,18 @@ SQL_FILES = [
     "05_create_dim_sellers.sql",
     "06_create_dim_date.sql",
     "07_create_fact_sales.sql",
+    "08_create_agg_daily_sales.sql",
+    "09_create_agg_category_sales.sql",
+    "10_create_agg_customer_metrics.sql",
+    "11_create_agg_payment_metrics.sql",
+    "12_create_agg_payment_type.sql",
+    "11_create_agg_payment_metrics.sql",
+    "12_create_agg_payment_type.sql",
+    "13_create_agg_shipment_metrics.sql",
+    "14_create_agg_delivery_status.sql",
+
 ]
+
 
 
 def run_warehouse_sql():
